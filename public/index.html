@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KHAIRUL • CLOUD HOSTING SERVER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
     }
 
     body {
       background: #060913;
       color: #f8fafc;
       min-height: 100vh;
-      padding: 20px 16px 40px;
+      padding: 18px 15px 45px;
       position: relative;
       overflow-x: hidden;
     }
@@ -53,7 +53,7 @@
     }
 
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(22px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -63,7 +63,7 @@
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -82,25 +82,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: 20px;
-      margin-bottom: 22px;
-      animation: slideUp 0.5s ease-out;
+      margin-bottom: 20px;
+      animation: slideUp 0.45s ease-out;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .avatar-ring {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #38bdf8, #6366f1, #ec4899);
@@ -128,25 +128,24 @@
     }
 
     .title p {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #60a5fa;
-      letter-spacing: 2.2px;
-      margin-top: 2px;
+      letter-spacing: 1px;
+      margin-top: 1px;
     }
 
     .status-badge {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       color: #34d399;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 99px;
-      letter-spacing: 0.5px;
     }
 
     .dot {
@@ -158,46 +157,79 @@
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      animation: slideUp 0.65s ease-out;
+      animation: slideUp 0.6s ease-out;
     }
 
-    .card-header {
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .card-header h2 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
     }
 
-    .card-header p {
+    .section-head h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .section-head p {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: #94a3b8;
-      margin-top: 3px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 17px;
+      color: #60a5fa;
+      pointer-events: none;
     }
 
     .input-box {
       width: 100%;
-      background: rgba(6, 9, 19, 0.8);
-      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      background: rgba(6, 9, 19, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
       color: #ffffff;
-      padding: 15px 16px;
+      padding: 14px 16px 14px 42px;
       border-radius: 14px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
       transition: all 0.3s ease;
+    }
+
+    .input-box.no-icon {
+      padding-left: 16px;
     }
 
     .input-box:focus {
@@ -206,23 +238,31 @@
     }
 
     .preview {
-      background: rgba(30, 41, 59, 0.5);
+      background: rgba(30, 41, 59, 0.55);
       padding: 13px 15px;
       border-radius: 12px;
-      color: #93c5fd;
+      color: #94a3b8;
+      font-family: 'Poppins', sans-serif;
       font-size: 13.5px;
       font-weight: 700;
       margin: 12px 0 16px;
-      border: 1px solid rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.28);
       word-break: break-all;
-      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-highlight {
+      color: #38bdf8;
+      font-weight: 800;
     }
 
     .upload-area {
       border: 2px dashed rgba(99, 102, 241, 0.45);
       background: rgba(30, 41, 59, 0.3);
       border-radius: 16px;
-      padding: 32px 16px;
+      padding: 28px 16px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 18px;
@@ -235,23 +275,30 @@
       transform: translateY(-2px);
     }
 
-    .upload-icon {
-      font-size: 28px;
-      margin-bottom: 6px;
-      display: block;
+    .upload-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin: 0 auto 10px;
     }
 
-    #fileLabel {
-      font-size: 14.5px;
+    .file-label {
+      font-size: 15.5px;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
 
     .upload-sub {
-      font-size: 11.5px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       color: #64748b;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .btn {
@@ -260,14 +307,17 @@
       background-size: 200% auto;
       border: none;
       color: #ffffff;
-      padding: 16px;
+      padding: 15px;
       border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-size: 16.5px;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
       transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn:hover {
@@ -285,53 +335,75 @@
       cursor: not-allowed;
     }
 
+    .projects-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .count-pill {
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
     .project-item {
-      background: rgba(6, 9, 19, 0.75);
+      background: rgba(6, 9, 19, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px;
-      margin-top: 14px;
+      margin-top: 12px;
       transition: all 0.3s ease;
       animation: slideUp 0.4s ease-out;
     }
 
     .project-item:hover {
       border-color: rgba(59, 130, 246, 0.4);
-      transform: translateY(-2px);
     }
 
     .project-title {
+      font-family: 'Poppins', sans-serif;
       font-size: 16px;
       font-weight: 800;
       color: #ffffff;
-      text-transform: lowercase;
     }
 
     .project-url {
       display: block;
-      font-size: 12.5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
       font-weight: 600;
       color: #60a5fa;
-      margin-top: 4px;
+      margin-top: 3px;
       word-break: break-all;
     }
 
     .actions {
-      display: flex;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       margin-top: 14px;
     }
 
     .actions a, .actions button {
-      flex: 1;
-      padding: 11px;
+      padding: 10px 4px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
     }
 
     .btn-open {
@@ -339,65 +411,162 @@
       border: 1px solid rgba(59, 130, 246, 0.4);
       color: #93c5fd;
     }
+    .btn-open:hover { background: #2563eb; color: #fff; }
 
-    .btn-open:hover {
-      background: #2563eb;
-      color: #ffffff;
+    .btn-copy {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
     }
+    .btn-copy:hover { background: #059669; color: #fff; }
+
+    .btn-edit {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+    }
+    .btn-edit:hover { background: #9333ea; color: #fff; }
 
     .btn-del {
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fca5a5;
     }
-
-    .btn-del:hover {
-      background: #dc2626;
-      color: #ffffff;
-    }
+    .btn-del:hover { background: #dc2626; color: #fff; }
 
     .empty-state {
       text-align: center;
       color: #64748b;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       padding: 18px 0 6px;
     }
 
-    /* প্রিমিয়াম কাস্টম মডাল ও নোটিফিকেশন */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 9999;
+      overflow-y: auto;
     }
 
     .modal-overlay.active {
       display: flex;
     }
 
+    .edit-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #0b1020;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .edit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .edit-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .edit-header span {
+      color: #60a5fa;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: none;
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sub-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 9, 19, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .version-row span {
+      font-size: 14px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .btn-dl {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
     .modal-box {
       width: 100%;
       max-width: 370px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 28, 0.98));
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(9, 13, 28, 0.99));
       border: 1px solid rgba(99, 102, 241, 0.35);
       border-radius: 24px;
       padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(59, 130, 246, 0.2);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
       animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .modal-box.error-shake {
       animation: popIn 0.3s ease, shake 0.45s ease 0.15s;
       border-color: rgba(239, 68, 68, 0.55);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(239, 68, 68, 0.25);
     }
 
     .modal-icon {
@@ -424,20 +593,19 @@
     }
 
     .modal-title {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: 20px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 8px;
-      letter-spacing: 0.4px;
     }
 
     .modal-msg {
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       color: #94a3b8;
       line-height: 1.55;
       margin-bottom: 22px;
+      word-break: break-all;
     }
 
     .modal-btns {
@@ -449,7 +617,7 @@
       flex: 1;
       padding: 13px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -459,22 +627,15 @@
     .modal-btn.primary {
       background: linear-gradient(135deg, #4f46e5, #2563eb);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-    }
-
-    .modal-btn.primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.5);
     }
 
     .modal-btn.danger {
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
     }
 
     .modal-btn.secondary {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.85);
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
@@ -489,56 +650,107 @@
         </div>
         <div class="title">
           <h1>KHAIRUL</h1>
-          <p>CLOUD HOSTING</p>
+          <p>ক্লাউড হোস্টিং সার্ভার</p>
         </div>
       </div>
       <div class="status-badge">
-        <span class="dot"></span> ONLINE
+        <span class="dot"></span> অনলাইন
       </div>
     </div>
 
     <div class="card">
-      <div class="card-header">
-        <h2>Deploy New Project</h2>
-        <p>Launch your static website instantly in seconds</p>
+      <div class="section-head">
+        <div class="section-icon">☁️</div>
+        <div>
+          <h2>নতুন প্রজেক্ট ডিপ্লয় করুন</h2>
+          <p>আপনার HTML অথবা ZIP ফাইল আপলোড করুন</p>
+        </div>
       </div>
 
-      <input type="text" id="siteName" class="input-box" placeholder="Enter your site name (e.g. portfolio)" oninput="updatePreview()" />
-      <div class="preview" id="domainPreview">🌐 khairulbd.mooo.com/s/username</div>
+      <div class="input-wrap">
+        <span class="input-icon">🔗</span>
+        <input type="text" id="siteName" class="input-box" placeholder="সাইটের নাম লিখুন (যেমন: portfolio)" oninput="updatePreview()" />
+      </div>
+
+      <div class="preview" id="domainPreview">
+        <span>🌐</span>
+        <div>https://khairulbd.mooo.com/s/<span class="preview-highlight">username</span></div>
+      </div>
 
       <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-        <span class="upload-icon">☁️</span>
-        <p id="fileLabel">Select HTML or ZIP File</p>
-        <p class="upload-sub">Supports index.html or full .zip archive</p>
+        <div class="upload-circle">📄</div>
+        <p class="file-label" id="fileLabel">HTML অথবা ZIP ফাইল সিলেক্ট করুন</p>
+        <p class="upload-sub">index.html অথবা সম্পূর্ণ .zip ফাইল সাপোর্ট করে</p>
         <input type="file" id="fileInput" accept=".html,.zip" hidden onchange="fileSelected()" />
       </div>
 
-      <button class="btn" id="deployBtn" onclick="deployProject()">🚀 Deploy Project Now</button>
+      <button class="btn" id="deployBtn" onclick="deployProject()">🚀 প্রজেক্ট ডিপ্লয় করুন</button>
     </div>
 
     <div class="card">
-      <div class="card-header">
-        <h2>My Live Projects (<span id="count">0</span>)</h2>
-        <p>Manage and preview your deployed sites</p>
+      <div class="projects-top">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="section-icon">📁</div>
+          <div>
+            <h2>আমার প্রজেক্টসমূহ</h2>
+            <p>আপনার লাইভ ওয়েবসাইটগুলো পরিচালনা করুন</p>
+          </div>
+        </div>
+        <div class="count-pill" id="count">0</div>
       </div>
       <div id="projectList"></div>
     </div>
   </div>
 
-  <!-- কাস্টম প্রিমিয়াম অ্যালার্ট ও কনফার্মেশন মডাল -->
+  <div class="modal-overlay" id="editModal">
+    <div class="edit-modal-box">
+      <div class="edit-header">
+        <h3>✏️ প্রজেক্ট এডিট: <span id="editTargetName">site</span></h3>
+        <button class="close-x" onclick="closeEditModal()">✕</button>
+      </div>
+
+      <div class="sub-card">
+        <h4>🅰️ প্রজেক্টের নাম পরিবর্তন (Rename)</h4>
+        <input type="text" id="renameInput" class="input-box no-icon" placeholder="নতুন নাম লিখুন" style="margin-bottom:12px;" />
+        <button class="btn" id="renameBtn" onclick="saveRename()">✓ নাম সেভ করুন</button>
+      </div>
+
+      <div class="sub-card">
+        <h4>📤 নতুন ভার্সন আপলোড করুন</h4>
+        <div class="upload-area" style="padding:20px 12px; margin-bottom:12px;" onclick="document.getElementById('updateFileInput').click()">
+          <div class="upload-circle" style="width:42px; height:42px; font-size:20px;">⬆️</div>
+          <p class="file-label" id="updateFileLabel" style="font-size:14px;">নতুন HTML বা ZIP ফাইল সিলেক্ট করুন</p>
+          <input type="file" id="updateFileInput" accept=".html,.zip" hidden onchange="updateFileSelected()" />
+        </div>
+        <button class="btn" id="updateBtn" onclick="uploadNewVersion()">🚀 প্রজেক্ট আপডেট করুন</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:0;">
+        <h4>🕒 ভার্সন হিস্ট্রি (Version History)</h4>
+        <div id="versionList">
+          <div class="version-row">
+            <span>📄 Version 1.0</span>
+            <span class="btn-dl">লোড হচ্ছে...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="customModal">
     <div class="modal-box" id="modalBox">
       <div class="modal-icon" id="modalIcon">⚡</div>
-      <div class="modal-title" id="modalTitle">Notice</div>
-      <div class="modal-msg" id="modalMsg">Message goes here</div>
+      <div class="modal-title" id="modalTitle">বিজ্ঞপ্তি</div>
+      <div class="modal-msg" id="modalMsg">বার্তা এখানে দেখাবে</div>
       <div class="modal-btns" id="modalBtns">
-        <button class="modal-btn primary" onclick="closeModal()">Got It</button>
+        <button class="modal-btn primary" onclick="closeModal()">ঠিক আছে</button>
       </div>
     </div>
   </div>
 
   <script>
     const domain = 'khairulbd.mooo.com';
+    let currentEditProject = '';
 
     function showNotice(type, title, msg) {
       const overlay = document.getElementById('customModal');
@@ -551,7 +763,7 @@
       icon.innerText = type === 'error' ? '⚠️' : (type === 'success' ? '🚀' : '✨');
       document.getElementById('modalTitle').innerText = title;
       document.getElementById('modalMsg').innerText = msg;
-      btns.innerHTML = '<button class="modal-btn primary" onclick="closeModal()">Got It</button>';
+      btns.innerHTML = '<button class="modal-btn primary" onclick="closeModal()">ঠিক আছে</button>';
 
       overlay.classList.add('active');
     }
@@ -567,8 +779,8 @@
       icon.innerText = '🗑️';
       document.getElementById('modalTitle').innerText = title;
       document.getElementById('modalMsg').innerText = msg;
-      btns.innerHTML = '<button class="modal-btn secondary" onclick="closeModal()">Cancel</button>' +
-                       '<button class="modal-btn danger" id="confirmActionBtn">Delete</button>';
+      btns.innerHTML = '<button class="modal-btn secondary" onclick="closeModal()">বাতিল</button>' +
+                       '<button class="modal-btn danger" id="confirmActionBtn">ডিলিট করুন</button>';
 
       document.getElementById('confirmActionBtn').onclick = function() {
         closeModal();
@@ -585,7 +797,8 @@
     function updatePreview() {
       const raw = document.getElementById('siteName').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
       const val = raw || 'username';
-      document.getElementById('domainPreview').innerText = '🌐 ' + domain + '/s/' + val;
+      document.getElementById('domainPreview').innerHTML =
+        '<span>🌐</span><div>https://' + domain + '/s/<span class="preview-highlight">' + val + '</span></div>';
     }
 
     function fileSelected() {
@@ -595,21 +808,43 @@
       }
     }
 
+    function updateFileSelected() {
+      const f = document.getElementById('updateFileInput').files[0];
+      if (f) {
+        document.getElementById('updateFileLabel').innerText = '✅ ' + f.name;
+      }
+    }
+
+    async function copyLink(url) {
+      try {
+        await navigator.clipboard.writeText(url);
+        showNotice('success', 'লিংক কপি হয়েছে!', url + ' ক্লিপবোর্ডে কপি করা হয়েছে।');
+      } catch (e) {
+        const temp = document.createElement('input');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showNotice('success', 'লিংক কপি হয়েছে!', url + ' ক্লিপবোর্ডে কপি করা হয়েছে।');
+      }
+    }
+
     async function deployProject() {
       const siteName = document.getElementById('siteName').value.trim();
       const file = document.getElementById('fileInput').files[0];
       const btn = document.getElementById('deployBtn');
 
       if (!siteName || !file) {
-        return showNotice('error', 'Missing Information', 'Please enter a project site name and select your HTML or ZIP file before deploying.');
+        return showNotice('error', 'তথ্য অসম্পূর্ণ!', 'দয়া করে প্রজেক্টের নাম লিখুন এবং একটি HTML অথবা ZIP ফাইল সিলেক্ট করুন।');
       }
 
       if (window.location.protocol === 'file:' || window.location.protocol === 'content:') {
-        return showNotice('error', 'Live Server Required', 'You opened this file locally from your phone storage. Upload it to GitHub and open https://khairulbd.mooo.com to deploy live!');
+        return showNotice('error', 'লাইভ সার্ভার প্রয়োজন', 'আপনি ফাইলটি ফোন স্টোরেজ থেকে ওপেন করেছেন। লাইভ ডিপ্লয় করতে https://khairulbd.mooo.com ভিজিট করুন।');
       }
 
       btn.disabled = true;
-      btn.innerText = '⏳ Deploying to Cloud...';
+      btn.innerText = '⏳ ক্লাউডে ডিপ্লয় হচ্ছে...';
 
       const formData = new FormData();
       formData.append('siteName', siteName);
@@ -619,20 +854,20 @@
         const res = await fetch('/api/deploy', { method: 'POST', body: formData });
         const data = await res.json();
         if (data.success) {
-          showNotice('success', 'Deployment Successful!', 'Your website is now live at ' + data.url);
+          showNotice('success', 'ডিপ্লয় সফল হয়েছে!', 'আপনার ওয়েবসাইটটি এখন লাইভ: ' + data.url);
           document.getElementById('siteName').value = '';
           document.getElementById('fileInput').value = '';
-          document.getElementById('fileLabel').innerText = 'Select HTML or ZIP File';
+          document.getElementById('fileLabel').innerText = 'HTML অথবা ZIP ফাইল সিলেক্ট করুন';
           updatePreview();
           loadProjects();
         } else {
-          showNotice('error', 'Deployment Failed', data.error || 'Unable to process the uploaded file.');
+          showNotice('error', 'ডিপ্লয় ব্যর্থ হয়েছে', data.error || 'ফাইল প্রসেস করা সম্ভব হয়নি।');
         }
       } catch (e) {
-        showNotice('error', 'Server Connection Error', 'Could not reach the cloud server. If the free server was sleeping, please wait 30 seconds and try again.');
+        showNotice('error', 'সার্ভার সংযোগ ত্রুটি', 'সার্ভারের সাথে সংযোগ হতে সমস্যা হয়েছে! ফ্রি সার্ভার স্লিপ মোডে থাকলে ৩০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।');
       } finally {
         btn.disabled = false;
-        btn.innerText = '🚀 Deploy Project Now';
+        btn.innerText = '🚀 প্রজেক্ট ডিপ্লয় করুন';
       }
     }
 
@@ -643,7 +878,7 @@
         document.getElementById('count').innerText = list.length;
 
         if (list.length === 0) {
-          document.getElementById('projectList').innerHTML = '<div class="empty-state">No projects deployed yet. Upload your first site above!</div>';
+          document.getElementById('projectList').innerHTML = '<div class="empty-state">এখনো কোনো প্রজেক্ট ডিপ্লয় করা হয়নি। ওপর থেকে আপনার প্রথম সাইট আপলোড করুন!</div>';
           return;
         }
 
@@ -652,18 +887,113 @@
             '<div class="project-title">' + p.name + '</div>' +
             '<span class="project-url">' + p.url + '</span>' +
             '<div class="actions">' +
-              '<a class="btn-open" href="' + p.url + '" target="_blank">🔗 Open Live</a>' +
-              '<button class="btn-del" onclick="deleteProject(\'' + p.name + '\')">🗑️ Delete</button>' +
+              '<a class="btn-open" href="' + p.url + '" target="_blank">🔗 ওপেন</a>' +
+              '<button class="btn-copy" onclick="copyLink(\'' + p.url + '\')">📋 কপি</button>' +
+              '<button class="btn-edit" onclick="openEditModal(\'' + p.name + '\')">✏️ এডিট</button>' +
+              '<button class="btn-del" onclick="deleteProject(\'' + p.name + '\')">🗑️ ডিলিট</button>' +
             '</div>' +
           '</div>';
         }).join('');
       } catch (e) {
-        document.getElementById('projectList').innerHTML = '<div class="empty-state">Connect to live domain (khairulbd.mooo.com) to view projects.</div>';
+        document.getElementById('projectList').innerHTML = '<div class="empty-state">প্রজেক্ট দেখতে লাইভ ডোমেইনে (khairulbd.mooo.com) ভিজিট করুন।</div>';
+      }
+    }
+
+    async function openEditModal(name) {
+      currentEditProject = name;
+      document.getElementById('editTargetName').innerText = name;
+      document.getElementById('renameInput').value = name;
+      document.getElementById('updateFileInput').value = '';
+      document.getElementById('updateFileLabel').innerText = 'নতুন HTML বা ZIP ফাইল সিলেক্ট করুন';
+      document.getElementById('editModal').classList.add('active');
+      loadVersions(name);
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('active');
+    }
+
+    async function loadVersions(name) {
+      const vList = document.getElementById('versionList');
+      vList.innerHTML = '<div class="version-row"><span>⏳ ভার্সন লোড হচ্ছে...</span></div>';
+      try {
+        const res = await fetch('/api/projects/' + name + '/versions');
+        const versions = await res.json();
+        vList.innerHTML = versions.map(function(v) {
+          const dlBtn = v.file
+            ? '<a class="btn-dl" href="/api/projects/' + name + '/download/' + v.file + '">⬇️ ডাউনলোড</a>'
+            : '<span class="btn-dl" style="opacity:0.6;">সক্রিয়</span>';
+          return '<div class="version-row"><span>📄 Version ' + v.version + '</span>' + dlBtn + '</div>';
+        }).join('');
+      } catch (e) {
+        vList.innerHTML = '<div class="version-row"><span>📄 Version 1.0</span></div>';
+      }
+    }
+
+    async function saveRename() {
+      const newName = document.getElementById('renameInput').value.trim();
+      if (!newName) return showNotice('error', 'নাম খালি রাখা যাবে না', 'দয়া করে প্রজেক্টের একটি নতুন নাম লিখুন।');
+
+      const btn = document.getElementById('renameBtn');
+      btn.disabled = true;
+      btn.innerText = '⏳ সেভ হচ্ছে...';
+
+      try {
+        const res = await fetch('/api/projects/' + currentEditProject + '/rename', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ newName: newName })
+        });
+        const data = await res.json();
+        if (data.success) {
+          closeEditModal();
+          showNotice('success', 'নাম পরিবর্তিত হয়েছে!', 'প্রজেক্টের নতুন নাম সেভ করা হয়েছে: ' + data.name);
+          loadProjects();
+        } else {
+          showNotice('error', 'রিনেম ব্যর্থ হয়েছে', data.error || 'নাম পরিবর্তন করা যায়নি।');
+        }
+      } catch (e) {
+        showNotice('error', 'সার্ভার ত্রুটি', 'নাম সেভ করতে সমস্যা হয়েছে।');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '✓ নাম সেভ করুন';
+      }
+    }
+
+    async function uploadNewVersion() {
+      const file = document.getElementById('updateFileInput').files[0];
+      if (!file) return showNotice('error', 'ফাইল সিলেক্ট করুন', 'আপডেট করার জন্য একটি নতুন HTML বা ZIP ফাইল বেছে নিন।');
+
+      const btn = document.getElementById('updateBtn');
+      btn.disabled = true;
+      btn.innerText = '⏳ আপডেট হচ্ছে...';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch('/api/projects/' + currentEditProject + '/update', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          closeEditModal();
+          showNotice('success', 'প্রজেক্ট আপডেট সফল!', 'নতুন ভার্সনটি সফলভাবে লাইভ করা হয়েছে।');
+          loadProjects();
+        } else {
+          showNotice('error', 'আপডেট ব্যর্থ হয়েছে', data.error || 'ফাইল আপডেট করা যায়নি।');
+        }
+      } catch (e) {
+        showNotice('error', 'সার্ভার ত্রুটি', 'আপডেট করতে সমস্যা হয়েছে।');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '🚀 প্রজেক্ট আপডেট করুন';
       }
     }
 
     function deleteProject(name) {
-      showConfirm('Delete Project?', 'Are you sure you want to permanently delete "' + name + '" from the cloud server?', async function() {
+      showConfirm('প্রজেক্ট ডিলিট করবেন?', 'আপনি কি নিশ্চিতভাবে "' + name + '" প্রজেক্টটি ক্লাউড সার্ভার থেকে স্থায়ীভাবে মুছে ফেলতে চান?', async function() {
         await fetch('/api/projects/' + name, { method: 'DELETE' });
         loadProjects();
       });
