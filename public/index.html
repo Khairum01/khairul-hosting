@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHAIRUL HOSTING SERVER</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0b0f19; color: #fff; padding: 16px; max-width: 480px; margin: auto; }
+    .header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 20px; }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+    .title h1 { font-size: 18px; letter-spacing: 1px; }
+    .title p { font-size: 11px; color: #94a3b8; letter-spacing: 2px; }
+    .card { background: #13192b; border: 1px solid #1e293b; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+    .input-box { width: 100%; background: #0b0f19; border: 1px solid #283548; color: #fff; padding: 14px; border-radius: 12px; margin: 12px 0; font-size: 15px; }
+    .preview { background: #0f172a; padding: 12px; border-radius: 10px; color: #94a3b8; font-size: 14px; margin-bottom: 14px; border: 1px solid #1e293b; }
+    .upload-area { border: 2px dashed #334155; border-radius: 14px; padding: 30px 16px; text-align: center; cursor: pointer; margin-bottom: 16px; }
+    .btn { width: 100%; background: linear-gradient(90deg, #4f46e5, #3b82f6); border: none; color: #fff; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .project-item { background: #0b0f19; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .actions { display: flex; gap: 10px; margin-top: 12px; }
+    .actions a, .actions button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #283548; background: #13192b; color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="avatar">K</div>
+    <div class="title">
+      <h1>KHAIRUL</h1>
+      <p>HOSTING SERVER</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Deploy New Project</h3>
+    <p style="color:#94a3b8; font-size:13px;">Upload your HTML or ZIP file</p>
+    <input type="text" id="siteName" class="input-box" placeholder="Enter your site name" oninput="updatePreview()" />
+    <div class="preview" id="domainPreview">🌐 username.khairul.bond</div>
+
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+      <p id="fileLabel">📄 Select HTML or ZIP File</p>
+      <input type="file" id="fileInput" accept=".html,.zip" hidden onchange="fileSelected()" />
+    </div>
+
+    <button class="btn" onclick="deployProject()">🚀 Deploy Project</button>
+  </div>
+
+  <div class="card">
+    <h3>My Projects (<span id="count">0</span>)</h3>
+    <div id="projectList"></div>
+  </div>
+
+  <script>
+    const domain = 'khairul.bond';
+    function updatePreview() {
+      const val = document.getElementById('siteName').value.trim().toLowerCase() || 'username';
+      document.getElementById('domainPreview').innerText = `🌐 ${val}.${domain}`;
+    }
+    function fileSelected() {
+      const f = document.getElementById('fileInput').files[0];
+      if (f) document.getElementById('fileLabel').innerText = '✅ ' + f.name;
+    }
+    async function deployProject() {
+      const siteName = document.getElementById('siteName').value.trim();
+      const file = document.getElementById('fileInput').files[0];
+      if (!siteName || !file) return alert('সাইটের নাম এবং ফাইল সিলেক্ট করুন!');
+
+      const formData = new FormData();
+      formData.append('siteName', siteName);
+      formData.append('file', file);
+
+      const res = await fetch('/api/deploy', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        alert('সাইট লাইভ হয়েছে: ' + data.url);
+        loadProjects();
+      } else {
+        alert(data.error);
+      }
+    }
+    async function loadProjects() {
+      const res = await fetch('/api/projects');
+      const list = await res.json();
+      document.getElementById('count').innerText = list.length;
+      document.getElementById('projectList').innerHTML = list.map(p => `
+        <div class="project-item">
+          <strong>${p.name}</strong><br/>
+          <small style="color:#94a3b8;">${p.url}</small>
+          <div class="actions">
+            <a href="${p.url}" target="_blank">🔗 Open</a>
+            <button onclick="deleteProject('${p.name}')">🗑️ Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    async function deleteProject(name) {
+      await fetch('/api/projects/' + name, { method: 'DELETE' });
+      loadProjects();
+    }
+    loadProjects();
+  </script>
+</body>
+</html>
