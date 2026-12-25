@@ -34,7 +34,7 @@
     <h3>Deploy New Project</h3>
     <p style="color:#94a3b8; font-size:13px;">Upload your HTML or ZIP file</p>
     <input type="text" id="siteName" class="input-box" placeholder="Enter your site name" oninput="updatePreview()" />
-    <div class="preview" id="domainPreview">🌐 username.khairul.bond</div>
+    <div class="preview" id="domainPreview">🌐 https://mooo.com</div>
 
     <div class="upload-area" onclick="document.getElementById('fileInput').click()">
       <p id="fileLabel">📄 Select HTML or ZIP File</p>
@@ -50,10 +50,10 @@
   </div>
 
   <script>
-    const domain = 'khairul.bond';
+    const domain = 'khairulbd.mooo.com';
     function updatePreview() {
       const val = document.getElementById('siteName').value.trim().toLowerCase() || 'username';
-      document.getElementById('domainPreview').innerText = `🌐 ${val}.${domain}`;
+      document.getElementById('domainPreview').innerText = `🌐 ${domain}/s/${val}`;
     }
     function fileSelected() {
       const f = document.getElementById('fileInput').files[0];
