@@ -3,99 +3,672 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHAIRUL HOSTING SERVER</title>
+  <title>KHAIRUL • CLOUD HOSTING SERVER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-    body { background: #0b0f19; color: #fff; padding: 16px; max-width: 480px; margin: auto; }
-    .header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 20px; }
-    .avatar { width: 46px; height: 46px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
-    .title h1 { font-size: 18px; letter-spacing: 1px; }
-    .title p { font-size: 11px; color: #94a3b8; letter-spacing: 2px; }
-    .card { background: #13192b; border: 1px solid #1e293b; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
-    .input-box { width: 100%; background: #0b0f19; border: 1px solid #283548; color: #fff; padding: 14px; border-radius: 12px; margin: 12px 0; font-size: 15px; }
-    .preview { background: #0f172a; padding: 12px; border-radius: 10px; color: #94a3b8; font-size: 14px; margin-bottom: 14px; border: 1px solid #1e293b; }
-    .upload-area { border: 2px dashed #334155; border-radius: 14px; padding: 30px 16px; text-align: center; cursor: pointer; margin-bottom: 16px; }
-    .btn { width: 100%; background: linear-gradient(90deg, #4f46e5, #3b82f6); border: none; color: #fff; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .project-item { background: #0b0f19; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-top: 12px; }
-    .actions { display: flex; gap: 10px; margin-top: 12px; }
-    .actions a, .actions button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #283548; background: #13192b; color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #060913;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(115px);
+      z-index: -1;
+      opacity: 0.45;
+      animation: floatGlow 8s ease-in-out infinite alternate;
+    }
+    body::before {
+      background: #3b82f6;
+      top: -80px;
+      left: -80px;
+    }
+    body::after {
+      background: #8b5cf6;
+      bottom: -80px;
+      right: -80px;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.18); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
+      50% { box-shadow: 0 0 18px 4px rgba(139, 92, 246, 0.45); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1, #ec4899);
+      animation: pulseBorder 3s infinite;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .title h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title p {
+      font-size: 11px;
+      font-weight: 700;
+      color: #60a5fa;
+      letter-spacing: 2.2px;
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      animation: slideUp 0.65s ease-out;
+    }
+
+    .card-header {
+      margin-bottom: 16px;
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .card-header p {
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: rgba(6, 9, 19, 0.8);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      color: #ffffff;
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+    }
+
+    .preview {
+      background: rgba(30, 41, 59, 0.5);
+      padding: 13px 15px;
+      border-radius: 12px;
+      color: #93c5fd;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 12px 0 16px;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      word-break: break-all;
+      transition: all 0.3s ease;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(99, 102, 241, 0.45);
+      background: rgba(30, 41, 59, 0.3);
+      border-radius: 16px;
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .upload-area:hover, .upload-area:active {
+      border-color: #60a5fa;
+      background: rgba(59, 130, 246, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .upload-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    #fileLabel {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .upload-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 50%, #0ea5e9 100%);
+      background-size: 200% auto;
+      border: none;
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .project-item {
+      background: rgba(6, 9, 19, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      transition: all 0.3s ease;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    .project-item:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .project-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: lowercase;
+    }
+
+    .project-url {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #60a5fa;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .actions a, .actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-open {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .btn-open:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-del:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 18px 0 6px;
+    }
+
+    /* প্রিমিয়াম কাস্টম মডাল ও নোটিফিকেশন */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 370px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 28, 0.98));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(59, 130, 246, 0.2);
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-box.error-shake {
+      animation: popIn 0.3s ease, shake 0.45s ease 0.15s;
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(239, 68, 68, 0.25);
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1.5px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .modal-icon.error {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .modal-icon.success {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .modal-msg {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #94a3b8;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .modal-btn.primary {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .modal-btn.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.5);
+    }
+
+    .modal-btn.danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+    }
+
+    .modal-btn.secondary {
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="avatar">K</div>
-    <div class="title">
-      <h1>KHAIRUL</h1>
-      <p>HOSTING SERVER</p>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="avatar-ring">
+          <img src="https://user52191.na.imgto.link/public/20261225/24d78475fecab0a7d877ae11-1000059511.avif" alt="KHAIRUL" />
+        </div>
+        <div class="title">
+          <h1>KHAIRUL</h1>
+          <p>CLOUD HOSTING</p>
+        </div>
+      </div>
+      <div class="status-badge">
+        <span class="dot"></span> ONLINE
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Deploy New Project</h2>
+        <p>Launch your static website instantly in seconds</p>
+      </div>
+
+      <input type="text" id="siteName" class="input-box" placeholder="Enter your site name (e.g. portfolio)" oninput="updatePreview()" />
+      <div class="preview" id="domainPreview">🌐 khairulbd.mooo.com/s/username</div>
+
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span class="upload-icon">☁️</span>
+        <p id="fileLabel">Select HTML or ZIP File</p>
+        <p class="upload-sub">Supports index.html or full .zip archive</p>
+        <input type="file" id="fileInput" accept=".html,.zip" hidden onchange="fileSelected()" />
+      </div>
+
+      <button class="btn" id="deployBtn" onclick="deployProject()">🚀 Deploy Project Now</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>My Live Projects (<span id="count">0</span>)</h2>
+        <p>Manage and preview your deployed sites</p>
+      </div>
+      <div id="projectList"></div>
     </div>
   </div>
 
-  <div class="card">
-    <h3>Deploy New Project</h3>
-    <p style="color:#94a3b8; font-size:13px;">Upload your HTML or ZIP file</p>
-    <input type="text" id="siteName" class="input-box" placeholder="Enter your site name" oninput="updatePreview()" />
-    <div class="preview" id="domainPreview">🌐 https://mooo.com</div>
-
-    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-      <p id="fileLabel">📄 Select HTML or ZIP File</p>
-      <input type="file" id="fileInput" accept=".html,.zip" hidden onchange="fileSelected()" />
+  <!-- কাস্টম প্রিমিয়াম অ্যালার্ট ও কনফার্মেশন মডাল -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-icon" id="modalIcon">⚡</div>
+      <div class="modal-title" id="modalTitle">Notice</div>
+      <div class="modal-msg" id="modalMsg">Message goes here</div>
+      <div class="modal-btns" id="modalBtns">
+        <button class="modal-btn primary" onclick="closeModal()">Got It</button>
+      </div>
     </div>
-
-    <button class="btn" onclick="deployProject()">🚀 Deploy Project</button>
-  </div>
-
-  <div class="card">
-    <h3>My Projects (<span id="count">0</span>)</h3>
-    <div id="projectList"></div>
   </div>
 
   <script>
     const domain = 'khairulbd.mooo.com';
-    function updatePreview() {
-      const val = document.getElementById('siteName').value.trim().toLowerCase() || 'username';
-      document.getElementById('domainPreview').innerText = `🌐 ${domain}/s/${val}`;
+
+    function showNotice(type, title, msg) {
+      const overlay = document.getElementById('customModal');
+      const box = document.getElementById('modalBox');
+      const icon = document.getElementById('modalIcon');
+      const btns = document.getElementById('modalBtns');
+
+      box.className = 'modal-box' + (type === 'error' ? ' error-shake' : '');
+      icon.className = 'modal-icon ' + type;
+      icon.innerText = type === 'error' ? '⚠️' : (type === 'success' ? '🚀' : '✨');
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMsg').innerText = msg;
+      btns.innerHTML = '<button class="modal-btn primary" onclick="closeModal()">Got It</button>';
+
+      overlay.classList.add('active');
     }
+
+    function showConfirm(title, msg, onConfirm) {
+      const overlay = document.getElementById('customModal');
+      const box = document.getElementById('modalBox');
+      const icon = document.getElementById('modalIcon');
+      const btns = document.getElementById('modalBtns');
+
+      box.className = 'modal-box';
+      icon.className = 'modal-icon error';
+      icon.innerText = '🗑️';
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMsg').innerText = msg;
+      btns.innerHTML = '<button class="modal-btn secondary" onclick="closeModal()">Cancel</button>' +
+                       '<button class="modal-btn danger" id="confirmActionBtn">Delete</button>';
+
+      document.getElementById('confirmActionBtn').onclick = function() {
+        closeModal();
+        onConfirm();
+      };
+
+      overlay.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('active');
+    }
+
+    function updatePreview() {
+      const raw = document.getElementById('siteName').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+      const val = raw || 'username';
+      document.getElementById('domainPreview').innerText = '🌐 ' + domain + '/s/' + val;
+    }
+
     function fileSelected() {
       const f = document.getElementById('fileInput').files[0];
-      if (f) document.getElementById('fileLabel').innerText = '✅ ' + f.name;
+      if (f) {
+        document.getElementById('fileLabel').innerText = '✅ ' + f.name;
+      }
     }
+
     async function deployProject() {
       const siteName = document.getElementById('siteName').value.trim();
       const file = document.getElementById('fileInput').files[0];
-      if (!siteName || !file) return alert('সাইটের নাম এবং ফাইল সিলেক্ট করুন!');
+      const btn = document.getElementById('deployBtn');
+
+      if (!siteName || !file) {
+        return showNotice('error', 'Missing Information', 'Please enter a project site name and select your HTML or ZIP file before deploying.');
+      }
+
+      if (window.location.protocol === 'file:' || window.location.protocol === 'content:') {
+        return showNotice('error', 'Live Server Required', 'You opened this file locally from your phone storage. Upload it to GitHub and open https://khairulbd.mooo.com to deploy live!');
+      }
+
+      btn.disabled = true;
+      btn.innerText = '⏳ Deploying to Cloud...';
 
       const formData = new FormData();
       formData.append('siteName', siteName);
       formData.append('file', file);
 
-      const res = await fetch('/api/deploy', { method: 'POST', body: formData });
-      const data = await res.json();
-      if (data.success) {
-        alert('সাইট লাইভ হয়েছে: ' + data.url);
-        loadProjects();
-      } else {
-        alert(data.error);
+      try {
+        const res = await fetch('/api/deploy', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.success) {
+          showNotice('success', 'Deployment Successful!', 'Your website is now live at ' + data.url);
+          document.getElementById('siteName').value = '';
+          document.getElementById('fileInput').value = '';
+          document.getElementById('fileLabel').innerText = 'Select HTML or ZIP File';
+          updatePreview();
+          loadProjects();
+        } else {
+          showNotice('error', 'Deployment Failed', data.error || 'Unable to process the uploaded file.');
+        }
+      } catch (e) {
+        showNotice('error', 'Server Connection Error', 'Could not reach the cloud server. If the free server was sleeping, please wait 30 seconds and try again.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '🚀 Deploy Project Now';
       }
     }
+
     async function loadProjects() {
-      const res = await fetch('/api/projects');
-      const list = await res.json();
-      document.getElementById('count').innerText = list.length;
-      document.getElementById('projectList').innerHTML = list.map(p => `
-        <div class="project-item">
-          <strong>${p.name}</strong><br/>
-          <small style="color:#94a3b8;">${p.url}</small>
-          <div class="actions">
-            <a href="${p.url}" target="_blank">🔗 Open</a>
-            <button onclick="deleteProject('${p.name}')">🗑️ Delete</button>
-          </div>
-        </div>
-      `).join('');
+      try {
+        const res = await fetch('/api/projects');
+        const list = await res.json();
+        document.getElementById('count').innerText = list.length;
+
+        if (list.length === 0) {
+          document.getElementById('projectList').innerHTML = '<div class="empty-state">No projects deployed yet. Upload your first site above!</div>';
+          return;
+        }
+
+        document.getElementById('projectList').innerHTML = list.map(function(p) {
+          return '<div class="project-item">' +
+            '<div class="project-title">' + p.name + '</div>' +
+            '<span class="project-url">' + p.url + '</span>' +
+            '<div class="actions">' +
+              '<a class="btn-open" href="' + p.url + '" target="_blank">🔗 Open Live</a>' +
+              '<button class="btn-del" onclick="deleteProject(\'' + p.name + '\')">🗑️ Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      } catch (e) {
+        document.getElementById('projectList').innerHTML = '<div class="empty-state">Connect to live domain (khairulbd.mooo.com) to view projects.</div>';
+      }
     }
-    async function deleteProject(name) {
-      await fetch('/api/projects/' + name, { method: 'DELETE' });
-      loadProjects();
+
+    function deleteProject(name) {
+      showConfirm('Delete Project?', 'Are you sure you want to permanently delete "' + name + '" from the cloud server?', async function() {
+        await fetch('/api/projects/' + name, { method: 'DELETE' });
+        loadProjects();
+      });
     }
+
     loadProjects();
   </script>
 </body>
